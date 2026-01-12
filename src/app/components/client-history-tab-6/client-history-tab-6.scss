@@ -1,0 +1,110 @@
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  margin-bottom: 8px;
+}
+.right {
+  width: 38%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.table .ancien-solde td:last-child {
+  border: 1px solid #cfcfcf !important;
+}
+.table .ancien-solde td:first-child {
+  border: 1px solid #cfcfcf !important;
+}
+.box {
+  border: 1px solid #cfcfcf;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.nature {
+  font-weight: 600;
+  margin-top: 8px;
+}
+.rib-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin: 8px 0;
+}
+.rib-wrap {
+  width: 60%;
+}
+.rib-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin-bottom: 8px;
+  border-bottom: 3px solid #000;
+  padding-bottom: 6px;
+}
+.rib-cell {
+  padding: 6px 8px;
+  text-align: center;
+}
+.rib-label {
+  font-size: 13px;
+  font-weight: 600;
+}
+.rib-value {
+  font-size: 22px;
+  font-weight: 700;
+}
+.rib-line {
+  border: 0;
+  border-top: 3px solid #000;
+  margin: 6px 0 10px;
+}
+.rib-extra {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin: 8px 0 12px;
+}
+.rib-extra .val {
+  margin-left: 8px;
+  font-weight: 700;
+}
+.table-container {
+  height: calc(100vh - 300px);
+  min-height: 320px;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+  table-layout: fixed;
+}
+.table th,
+.table td {
+  border: 1px solid #cfcfcf;
+  padding: 6px 8px;
+}
+.table thead th {
+  background: #f7f7f7;
+  text-align: center;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+.table .num {
+  text-align: center;
+  white-space: nowrap;
+}
+.ancien-solde .label {
+  font-weight: 700;
+  text-align: center;
+}
+.table .ancien-solde td:last-child {
+  border: 1px solid #cfcfcf !important;
+}
+.table .ancien-solde td:first-child {
+  border: 1px solid #cfcfcf !important;
+}

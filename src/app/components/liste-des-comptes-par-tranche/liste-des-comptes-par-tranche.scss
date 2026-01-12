@@ -1,0 +1,169 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 14px;
+  min-width: 800px;
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .print-info {
+    text-align: right;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .agency-info {
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: bold;
+    
+    .label {
+      margin-right: 10px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 13px;
+
+    th, td {
+      border: 1px solid black;
+      padding: 4px 6px;
+    }
+
+    th {
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+      /* text-transform: uppercase;  In this image, headers seem to be Mixed Case or Sentence case */
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+  }
+
+  .main-table {
+    /* Adjust widths based on content */
+    th:nth-child(1), td:nth-child(1) { width: 30%; } /* Tranches */
+    th:nth-child(2), td:nth-child(2) { width: 20%; } /* Montant */
+    th:nth-child(3), td:nth-child(3) { width: 10%; } /* Part % */
+    th:nth-child(4), td:nth-child(4) { width: 25%; } /* Nombre */
+    th:nth-child(5), td:nth-child(5) { width: 15%; } /* Part % */
+
+    .total-row {
+      font-weight: bold;
+      
+      .label-total {
+        text-align: center;
+      }
+    }
+  }
+
+  .summary-table {
+    /* Align with main table roughly */
+    /* 
+       Col 1 (Agency) -> 30% (matches Tranches)
+       Col 2 (Total Depots) -> 20 + 10 = 30% (matches Montant + Part)
+       Col 3 (Total Deposants) -> 25% (matches Nombre)
+       Col 4 (Nombre) -> 15% (matches Part)
+       
+       Wait, looking at image:
+       Agency Name column seems wide.
+       Total Depots column aligns with Montant des depots + Part?
+       Let's try to match the columns above.
+    */
+    th:nth-child(1), td:nth-child(1) { width: 30%; }
+    th:nth-child(2), td:nth-child(2) { width: 30%; }
+    th:nth-child(3), td:nth-child(3) { width: 25%; }
+    th:nth-child(4), td:nth-child(4) { width: 15%; }
+
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .empty-header {
+      border: none;
+    }
+
+    .agency-name, .label {
+      font-weight: bold;
+      text-align: left;
+    }
+  }
+
+  .footer-stats {
+    margin-top: 20px;
+    font-size: 13px;
+
+    .stats-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: flex-end; /* Align bottom to match dots baseline */
+      margin-bottom: 2px;
+      
+      .label {
+        white-space: nowrap;
+      }
+      
+      .dots {
+        flex-grow: 1;
+        border-bottom: 2px dotted black;
+        margin: 0 5px;
+        position: relative;
+        /* Removing top adjustment to rely on flex-end alignment or adjusting it */
+        bottom: 4px; /* Move dots up from bottom slightly */
+      }
+      
+      .value {
+        white-space: nowrap;
+        text-align: right;
+      }
+    }
+  }
+}

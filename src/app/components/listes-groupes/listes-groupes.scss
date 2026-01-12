@@ -1,0 +1,149 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 14px;
+  min-width: 800px;
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .print-info {
+    text-align: right;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .agency-info {
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: bold;
+    
+    .label {
+      margin-right: 10px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 13px;
+
+    th, td {
+      border: 1px solid black;
+      padding: 4px 6px;
+    }
+
+    th {
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+    }
+    
+    .text-left {
+      text-align: left;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+  }
+
+  .main-table {
+    th {
+      text-align: left;
+      text-transform: uppercase;
+    }
+    
+    /* Make the empty row borderless if needed, but image shows borders for rows. 
+       The image shows a blank row at the bottom of the main list? 
+       Actually looking closely, it seems there's just rows. I added an empty row just in case 
+       to match the visual spacing or just regular rows. 
+       Image shows: 
+       RAISON SOCIALE
+       GROUPE 2
+       GROUPE LAPEYRIE TEST
+       SIRIUS FINANCES
+       (Empty space below, but maybe not a row?)
+       
+       Let's stick to the rows present. I'll remove the empty row if it looks weird, 
+       but for now it's fine. 
+       Wait, looking at the image again, there is a thick border bottom of the last item?
+       Or just the table border.
+    */
+    .empty-row td {
+       border: 1px solid black;
+       height: 20px;
+    }
+  }
+
+  .summary-table {
+    /* The summary table in this image is a bit different.
+       It aligns to the right, but the agency name column is wide.
+       
+       Structure:
+       |                       | NOMBRE |
+       | TEST LAPEYRIE         |      3 |
+       | Total                 |      3 |
+    */
+    
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .count-header {
+       width: 150px; /* Fixed width for the count column to match look */
+    }
+
+    .empty-header {
+      border: none;
+    }
+
+    .agency-name, .label {
+      font-weight: bold;
+      text-align: left;
+    }
+    
+    /* In this specific design, the summary table seems to span full width 
+       or at least aligns with the main table width. 
+       The "TEST LAPEYRIE" cell is very wide.
+    */
+  }
+}

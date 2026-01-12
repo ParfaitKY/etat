@@ -1,0 +1,161 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 10px;
+  min-width: 800px; /* A4 width */
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .info-grid {
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 5px;
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      
+      .info-cell {
+        min-width: 100px;
+        
+        &.right-align {
+            text-align: right;
+            margin-left: auto;
+        }
+        
+        .label {
+          font-weight: bold;
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px; /* Extra space before signatures */
+    font-size: 10px;
+
+    /* Headers have full borders */
+    th {
+      border: 1px solid black;
+      padding: 3px 4px;
+      vertical-align: bottom; /* Align "Montant" to bottom */
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+    }
+    
+    .libelle-header {
+        text-align: center;
+        vertical-align: middle;
+        /* User says: "il n y a pas de bordure entre libelle et 90- 91... Montant"
+           This likely means the VERTICAL border between the two headers.
+           Let's remove the right border of the first th or left of the second th.
+        */
+        border-right: none;
+    }
+    
+    .montant-header {
+        text-align: right;
+        border-left: none; /* Remove vertical separator in header */
+        
+        div:first-child {
+            margin-bottom: 5px;
+        }
+    }
+
+    /* Cells have only vertical borders */
+    td {
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+      border-top: none;
+      border-bottom: none;
+      padding: 3px 4px;
+      vertical-align: top;
+      height: 25px;
+    }
+    
+    /* Remove vertical borders for the first column left side and last column right side IF the outer table has a border?
+       No, the image shows a full box.
+       So left border of col 1 and right border of col 2 are the table borders.
+       The middle vertical line is the right border of col 1.
+    */
+    
+    /* Special adjustment: The image shows NO horizontal line between the two data rows.
+       My code already does `border-top: none` for td.
+       So that should be correct.
+    */
+    
+    .total-row td {
+        border-top: 1px solid black; /* Total row has top border */
+        font-weight: bold;
+    }
+    
+    /* Close the table at the bottom */
+    border-bottom: 1px solid black;
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+        text-align: center;
+    }
+  }
+
+  .main-table {
+    /* Define columns */
+    th:nth-child(1), td:nth-child(1) { width: 75%; } /* Libellé */
+    th:nth-child(2), td:nth-child(2) { width: 25%; } /* Montant */
+  }
+  
+  .footer-signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 0 50px; /* Indent signatures */
+      
+      .signature {
+          text-decoration: underline;
+      }
+  }
+}

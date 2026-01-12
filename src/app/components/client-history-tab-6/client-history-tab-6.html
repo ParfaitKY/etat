@@ -1,0 +1,94 @@
+<div class="header">
+  <div class="left">
+    <div class="nature">NATURE + {{ headerLeft.nature }}</div>
+  </div>
+  <div class="right">
+    <div class="box">
+      <div>{{ headerLeft.periode }}</div>
+    </div>
+    <div class="box">
+      <div>{{ headerRight.client1 }}</div>
+      <div>{{ headerRight.client3 }}</div>
+      <div>{{ headerRight.client2 }}</div>
+      <div>{{ headerRight.adresse1 }}</div>
+      <div>{{ headerRight.adresse2 }}</div>
+    </div>
+  </div>
+  </div>
+
+<div class="rib-wrap">
+  <div class="rib-title">Identifiant national de compte bancaire - RIB</div>
+  <hr class="rib-line">
+
+  <div class="rib-grid">
+    <div class="rib-cell">
+      <div class="rib-label">Banque</div>
+      <div class="rib-value">{{ rib.banque }}</div>
+    </div>
+    <div class="rib-cell">
+      <div class="rib-label">Agence</div>
+      <div class="rib-value">{{ rib.agence }}</div>
+    </div>
+    <div class="rib-cell">
+      <div class="rib-label">Compte</div>
+      <div class="rib-value">{{ rib.compte }}</div>
+    </div>
+    <div class="rib-cell">
+      <div class="rib-label">Clé</div>
+      <div class="rib-value">{{ rib.cle }}</div>
+    </div>
+  </div>
+
+  <div class="rib-extra">
+    <div>IBAN <span class="val">{{ rib.iban }}</span></div>
+    <br>
+    <div>BIC <span class="val">{{ rib.bic }}</span></div>
+  </div>
+</div>
+
+
+<div class="table-container">
+<table class="table">
+  <colgroup>
+    <col style="width:8%">
+    <col style="width:8%">
+    <col style="width:34%">
+    <col style="width:16%">
+    <col style="width:12%">
+    <col style="width:7%">
+    <col style="width:7%">
+    <col style="width:8%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Date valeur</th>
+      <th>Libellé</th>
+      <th>Point de service</th>
+      <th>Référence</th>
+      <th class="num">Débit</th>
+      <th class="num">Crédit</th>
+      <th class="num">Solde (XAF)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="ancien-solde">
+      
+      
+      <td class="label" colspan="7">{{ ancienSoldeLabel }}</td>
+   
+      <td class="num">0</td>
+    </tr>
+    <tr *ngFor="let l of lignes" style="text-align: center;">
+      <td>{{ l.date }}</td>
+      <td>{{ l.dateValeur }}</td>
+      <td>{{ l.libelle }}</td>
+      <td>{{ l.pointService }}</td>
+      <td>{{ l.reference }}</td>
+      <td class="num">{{ l.debit }}</td>
+      <td class="num">{{ l.credit }}</td>
+      <td class="num">{{ l.solde }}</td>
+    </tr>
+  </tbody>
+</table>
+</div>

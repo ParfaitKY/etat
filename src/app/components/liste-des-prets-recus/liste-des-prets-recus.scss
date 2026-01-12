@@ -1,0 +1,179 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 11px; /* Smaller font to fit many columns */
+  min-width: 1200px; /* Wider container for landscape table */
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .print-info {
+    text-align: right;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .agency-info {
+    margin: 20px 0;
+    font-size: 14px;
+    font-weight: bold;
+    
+    .label {
+      margin-right: 10px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 10px; /* Even smaller for table content */
+
+    th, td {
+      border: 1px solid black;
+      padding: 3px 4px;
+    }
+
+    th {
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+      text-transform: uppercase;
+      vertical-align: middle;
+      height: 40px; /* Fixed height for headers to allow wrapping */
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+  }
+
+  .main-table {
+    th {
+        white-space: normal; /* Allow header text to wrap */
+    }
+
+    .total-row {
+      font-weight: bold;
+      
+      .label-total {
+        text-align: center;
+      }
+    }
+  }
+
+  .summary-table {
+    /* 
+       The summary table needs to align its columns with the main table's logical groups.
+       
+       Main Table Columns:
+       1. N COMPTE
+       2. NOM
+       3. TELEPHONE
+       (Total these 3 make up the empty first column of summary)
+       
+       4. MONTANT DEBLOQUE -> Matches "TOTAL DES MONTANTS DEBLOQUES"
+       
+       5. DATE DEBLOCAGE
+       6. DATE 1ERE ECH
+       7. DATE DERN ECH
+       8. MONTANT ECH
+       9. PROCHAINE ECH
+       10. DUREE
+       11. TAUX
+       (These 7 columns seem to be skipped or merged in summary?)
+       
+       12. DEPOT DE GARANTIE -> Matches "TOTAL DES DEPOTS DE GARANTIE"
+       
+       13. ENCOURS CREDIT -> Matches "TOTAL DES ENCOURS DE CREDIT"
+       
+       14. DUREE RETARD -> Matches "NOMBRE" (roughly)
+       
+       Let's try to set widths to align visually based on the image structure.
+       The summary table is right-aligned in the image.
+    */
+    
+    /* 
+       Actually, in the image:
+       "TOTAL DES MONTANTS DEBLOQUES" is under "MONTANT DEBLOQUE" and spans a bit to the right?
+       No, "TOTAL DES MONTANTS DEBLOQUES" seems to be a wide column that might span multiple main columns.
+       
+       Let's look at the totals row in main table:
+       TOTAL is under N COMPTE + NOM + TEL.
+       2,300,000 is under MONTANT DEBLOQUE.
+       Then empty cells until DEPOT DE GARANTIE (1,020,000).
+       
+       In Summary table:
+       Agency Name cell spans roughly up to MONTANT DEBLOQUE?
+       
+       Let's just make the summary table separate but aligned to the right side of the page 
+       or full width with specific column widths.
+       
+       From the image:
+       Summary Table has 5 columns:
+       1. Empty / Agency Name (Wide)
+       2. TOTAL DES MONTANTS DEBLOQUES
+       3. TOTAL DES DEPOTS DE GARANTIE
+       4. TOTAL DES ENCOURS DE CREDIT
+       5. NOMBRE
+    */
+    
+    width: 100%;
+    
+    th {
+      font-size: 9px;
+    }
+
+    .empty-header {
+      border: none;
+    }
+
+    .agency-name, .label {
+      font-weight: bold;
+      text-align: left;
+    }
+    
+    /* Approximate widths to match the visual flow */
+    th:nth-child(1), td:nth-child(1) { width: 45%; }
+    th:nth-child(2), td:nth-child(2) { width: 15%; }
+    th:nth-child(3), td:nth-child(3) { width: 15%; }
+    th:nth-child(4), td:nth-child(4) { width: 15%; }
+    th:nth-child(5), td:nth-child(5) { width: 10%; }
+  }
+}

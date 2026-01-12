@@ -1,0 +1,112 @@
+.container {
+    width: 100%;
+    min-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.header-section {
+    margin-bottom: 20px;
+
+    .edition-date {
+        text-align: right;
+        margin-bottom: 10px;
+        color: #666;
+    }
+
+    .main-title-box {
+        border: 2px solid black; // Double line effect or shadow
+        box-shadow: 3px 3px 0px #ccc; // Mimic the shadow/double border
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 15px;
+        
+        h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    }
+
+    .info-box {
+        border: 2px solid black;
+        padding: 10px 20px;
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            .col-left { flex: 1; text-align: left; font-weight: bold; }
+            .col-center { flex: 1; text-align: left; font-weight: bold; padding-left: 20px;}
+            .col-right { flex: 1; text-align: left; font-weight: bold; }
+            .col-far-right { flex: 1; text-align: right; font-weight: bold; }
+        }
+        .mt-2 {
+            margin-top: 15px;
+        }
+    }
+}
+
+.table-container {
+    border: 2px solid black; // Thick outer border for the table block
+    margin-bottom: 20px;
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th, td {
+            border: 1px solid black;
+            padding: 5px;
+            vertical-align: middle;
+        }
+
+        th {
+            text-align: center;
+            font-weight: bold;
+            background-color: #fff;
+            // text-transform: uppercase; // Some headers are normal case
+        }
+        
+        // Column Widths
+        .col-devise {
+            width: 20%;
+            text-align: center;
+        }
+        
+        .col-amount {
+            width: 20%; // 80% / 4 = 20%
+            text-align: center;
+        }
+
+        // Cell Styles
+        .devise {
+            text-align: left;
+        }
+        .amount {
+            text-align: right;
+        }
+    }
+}
+
+.footer-signatures {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    padding: 0 50px;
+
+    .signature {
+        font-weight: bold;
+        text-decoration: underline;
+    }
+}

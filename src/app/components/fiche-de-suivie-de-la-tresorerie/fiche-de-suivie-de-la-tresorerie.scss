@@ -1,0 +1,186 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 14px;
+  min-width: 1000px; /* Wider for landscape layout */
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .print-info {
+    text-align: right;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .agency-info {
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: bold;
+    text-transform: uppercase;
+    
+    .label {
+      margin-right: 10px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 5px; /* Less margin as footer is right below */
+    font-size: 13px;
+
+    th, td {
+      border: 1px solid black;
+      padding: 4px 6px;
+    }
+
+    th {
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+      text-transform: uppercase;
+      vertical-align: middle;
+      height: 40px;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+  }
+
+  .main-table {
+    th {
+        white-space: normal;
+    }
+
+    /* Column widths */
+    th:nth-child(1), td:nth-child(1) { width: 10%; } /* DATE */
+    th:nth-child(2), td:nth-child(2) { width: 35%; } /* LIBELLES */
+    th:nth-child(3), td:nth-child(3) { width: 10%; } /* ENTREES */
+    th:nth-child(4), td:nth-child(4) { width: 10%; } /* SORTIES */
+    th:nth-child(5), td:nth-child(5) { width: 10%; } /* SOLDE */
+    th:nth-child(6), td:nth-child(6) { width: 12%; } /* ASSURANCE */
+    th:nth-child(7), td:nth-child(7) { width: 13%; } /* ECART */
+
+    .total-row {
+      font-weight: bold;
+      
+      .label-total {
+        text-align: center;
+      }
+    }
+  }
+
+  .footer-line-count {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px dashed black; /* Or specific wavy border if possible, but dashed/dotted is standard web approx */
+    /* To approximate the wavy line in image: */
+    border-top: none;
+    background-image: linear-gradient(to right, black 33%, rgba(255,255,255,0) 0%);
+    background-position: bottom;
+    background-size: 3px 1px;
+    background-repeat: repeat-x;
+    /* Actually image shows a specific wavy line or just a dotted line. 
+       Let's use a simple border-bottom on a pseudo element or just border-bottom on the container above.
+       The image shows a line with text "NOMBRE DE LIGNE" in middle and "2" at right.
+       And a wavy line at the very bottom?
+       Let's structure it simply.
+    */
+    border: 1px solid black; /* It seems to be a row like the table but outside */
+    border-top: none; /* Merged with table bottom? No, separate box */
+    /* Looking closely at image:
+       There is a row "NOMBRE DE LIGNE" centered.
+       And "2" at the right.
+       And a wavy decoration line at the bottom.
+    */
+    
+    /* Let's make it look like a table row appended */
+    border: 1px solid black;
+    border-top: none; /* Connect to table */
+    padding: 5px;
+    font-weight: bold;
+    font-size: 13px;
+    position: relative;
+    
+    /* Special wavy border at bottom */
+    &::after {
+        content: "";
+        display: block;
+        position: absolute;
+        bottom: 2px;
+        left: 2px;
+        right: 2px;
+        height: 2px;
+        background: repeating-linear-gradient(
+            45deg,
+            black,
+            black 1px,
+            white 1px,
+            white 3px
+        );
+        /* This is a hatch pattern, not wave. Simple border-bottom dotted is safer and cleaner */
+    }
+    
+    .line-label {
+        flex-grow: 1;
+        text-align: center;
+    }
+    
+    .line-value {
+        width: 13%; /* Match last column width approx */
+        text-align: right;
+        padding-right: 5px;
+    }
+  }
+  
+  /* Override for footer to match image style specifically */
+  .footer-line-count {
+      border: 1px solid black;
+      border-top: none;
+      padding: 2px 0;
+      
+      /* Create the "wavy" look with a border-bottom style */
+      border-bottom: 3px double black; /* Not exactly wavy but distinct */
+      /* Or use a specific image/svg if critical, but CSS border-style: dotted/dashed is best text-based approx */
+      border-bottom: 2px dotted black; 
+  }
+}

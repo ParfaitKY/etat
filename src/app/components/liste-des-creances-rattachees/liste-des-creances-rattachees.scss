@@ -1,0 +1,128 @@
+.container {
+    font-family: "Courier New", Courier, monospace; 
+    font-family: "Times New Roman", Times, serif; 
+    font-size: 14px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: white;
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 5px;
+
+        .company-info {
+            p {
+                margin: 0;
+                line-height: 1.4;
+                font-size: 12px;
+                color: #666;
+            }
+        }
+
+        .date-info {
+            p {
+                margin: 0;
+                font-size: 12px;
+                color: #666;
+            }
+        }
+    }
+
+    .title-box {
+        border: 1px solid #000;
+        padding: 10px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 5px 5px 0px 0px #ccc;
+        
+        h1 {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+        }
+    }
+
+    .agence-info {
+        margin-bottom: 20px;
+        font-weight: bold;
+        
+        .label {
+            margin-right: 20px;
+        }
+    }
+
+    .table-container {
+        margin-bottom: 30px;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 12px;
+            margin-bottom: 20px;
+
+            th, td {
+                border: 1px solid #ccc;
+                border: 1px solid #999;
+                padding: 4px 8px;
+                text-align: left;
+                vertical-align: middle;
+            }
+
+            th {
+                text-align: center;
+                font-weight: normal; /* Looks normal weight in image, maybe slightly lighter gray header? No, white background. */
+                background-color: white;
+                color: #666; /* Gray text for headers */
+            }
+
+            .center-text {
+                text-align: center;
+            }
+
+            .right-text {
+                text-align: right;
+            }
+
+            /* Main Table Columns */
+            .col-compte { width: 25%; }
+            .col-nom { width: 50%; }
+            .col-creance { width: 25%; }
+
+            .total-row {
+                font-weight: bold;
+                td {
+                    border-top: 1px solid #000;
+                }
+            }
+
+            /* Summary Table Specifics */
+            &.summary-table {
+                /* Align to right side? The image shows it aligned right under the main table columns roughly */
+                width: 100%; /* Or maybe 50% width aligned right? 
+                               The image shows "Nombre compte" and "Creances rattachees" columns.
+                               "Nombre compte" seems to align with nothing specific above?
+                               "Creances rattachees" aligns with the column above.
+                               "SIEGE..." aligns with ... maybe half the table?
+                            */
+                
+                .col-empty { width: 60%; border: none; }
+                .col-nombre { width: 15%; }
+                .col-creance-summary { width: 25%; }
+
+                th.col-empty {
+                    border: none;
+                }
+
+                td.label-cell {
+                    font-weight: bold;
+                    border-right: 1px solid #999; /* Ensure border exists */
+                }
+            }
+        }
+    }
+}

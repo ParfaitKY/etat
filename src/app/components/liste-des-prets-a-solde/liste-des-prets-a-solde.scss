@@ -1,0 +1,140 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 11px;
+  min-width: 1200px;
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .print-info {
+    text-align: right;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .agency-info {
+    margin: 20px 0;
+    font-size: 14px;
+    font-weight: bold;
+    
+    .label {
+      margin-right: 10px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 10px;
+
+    th, td {
+      border: 1px solid black;
+      padding: 3px 4px;
+    }
+
+    th {
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+      text-transform: uppercase;
+      vertical-align: middle;
+      height: 40px;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+  }
+
+  .main-table {
+    th {
+        white-space: normal;
+    }
+    
+    /* Set specific column widths to match image proportions and prevent collapse of empty columns */
+    th:nth-child(1), td:nth-child(1) { width: 5%; }  /* N° COMPTE */
+    th:nth-child(2), td:nth-child(2) { width: 17%; } /* NOM&PRENOMS */
+    th:nth-child(3), td:nth-child(3) { width: 6%; }  /* TELEPHONE */
+    th:nth-child(4), td:nth-child(4) { width: 8%; }  /* MONTANT DEBLOQUE */
+    th:nth-child(5), td:nth-child(5) { width: 7%; }  /* DATE DEBLOCAGE */
+    th:nth-child(6), td:nth-child(6) { width: 7%; }  /* DATE 1ERE */
+    th:nth-child(7), td:nth-child(7) { width: 7%; }  /* DATE DERNIERE */
+    th:nth-child(8), td:nth-child(8) { width: 8%; }  /* MONTANT ECHEANCE */
+    th:nth-child(9), td:nth-child(9) { width: 7%; }  /* PROCHAINE */
+    th:nth-child(10), td:nth-child(10) { width: 4%; } /* DUREE */
+    th:nth-child(11), td:nth-child(11) { width: 4%; } /* TAUX */
+    th:nth-child(12), td:nth-child(12) { width: 8%; } /* DEPOT */
+    th:nth-child(13), td:nth-child(13) { width: 8%; } /* ENCOURS */
+    th:nth-child(14), td:nth-child(14) { width: 4%; } /* RETARD */
+
+    .total-row {
+      font-weight: bold;
+      
+      .label-total {
+        text-align: center;
+      }
+    }
+  }
+
+  .summary-table {
+    width: 100%;
+    
+    th {
+      font-size: 9px;
+    }
+
+    .empty-header {
+      border: none;
+    }
+
+    .agency-name, .label {
+      font-weight: bold;
+      text-align: left;
+    }
+    
+    /* Align roughly with the structure, though visual gap is large */
+    th:nth-child(1), td:nth-child(1) { width: 45%; }
+    th:nth-child(2), td:nth-child(2) { width: 15%; }
+    th:nth-child(3), td:nth-child(3) { width: 15%; }
+    th:nth-child(4), td:nth-child(4) { width: 15%; }
+    th:nth-child(5), td:nth-child(5) { width: 10%; }
+  }
+}

@@ -1,0 +1,168 @@
+import { ChangeDetectionStrategy, Component } from '@angular/core';
+import { CommonModule } from '@angular/common';
+
+@Component({
+  selector: 'client-history-tab-5',
+  standalone: true,
+  imports: [CommonModule],
+  templateUrl: './client-history-tab-5.html',
+  styleUrl: './client-history-tab-5.scss',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+})
+export class ClientHistoryTab5Component {
+  headerLeft = {
+    compte: '1000CELI00000039001',
+    periode: 'Relevé du 01/01/2025 au 03/06/2025',
+    nature: 'COMPTE EPARGNE',
+  };
+
+  headerRight = {
+    client1: 'CLIENT TEST STANDARD LAPEYRIE',
+    client3:'bly39',
+    client2: 'CLIENT TEST STANDARD LAPEYRIE',
+    adresse1: 'COCODY',
+    adresse2: 'CÔTE D\'IVOIRE',
+  };
+
+  ancienSolde = {
+    label: 'Ancien solde au 31/12/2024',
+  };
+
+  operations = [
+    {
+      date: '28/02/2025',
+      operateur: 'MAÏGA NAFISSA ',
+      heure: '10:25:41',
+      
+      pieceNo: '199',
+      journal: 'CAISSE',
+      nomTiers: 'CCC',
+      piece: 'ATTESTATION D’IDENTITÉ',
+      npTiers: 'XCDC',
+      cTiers: '21505545085988',
+      libelle: 'VERSEMENT ESPECE effectué par CCC',
+      reference: 'VERES20250228000199',
+      debit: 0,
+      credit: 1000000,
+      solde: 1000000,
+    },
+    {
+      date: '28/02/2025',
+      operateur: 'MAÏGA NAFISSA AMIR',
+      heure: '10:34:34',
+      
+      pieceNo: '201',
+      journal: 'CAISSE',
+      nomTiers: 'DD0454',
+      piece: 'ATTESTATION D’IDENTITÉ',
+      npTiers: 'DD0454',
+      cTiers: '21505545085988',
+      libelle: 'VERSEMENT ESPECE effectué par DD0454',
+      reference: 'VERES20250228000201',
+      debit: 0,
+      credit: 1000,
+      solde: 1001000,
+    },
+    {
+      date: '28/02/2025',
+      operateur: 'MAÏGA NAFISSA AMIR',
+      heure: '10:49:06',
+      
+      pieceNo: '203',
+      journal: 'CREDIT',
+      nomTiers: '',
+      piece: 'FRAIS SUR CREDIT',
+      npTiers: '',
+      cTiers: '',
+      libelle: 'REGLEMENT DES FRAIS SUR CREDIT',
+      reference: 'REFC20250228000203',
+      debit: 1000,
+      credit: 0,
+      solde: 1000000,
+    },
+    {
+      date: '28/02/2025',
+      operateur: 'MAÏGA NAFISSA AMIR',
+      heure: '16:24:56',
+      terminal: '10.0.1.6@b(5)',
+      pieceNo: '211',
+      journal: 'CREDIT',
+      nomTiers: '',
+      piece: 'CREDIT ORDINAIRE / DEPOT DE GARANTIE',
+      npTiers: '',
+      cTiers: '',
+      libelle: 'CREDIT ORDINAIRE DELDOLAGIE',
+      reference: 'DEBLC20250228000211',
+      debit: 0,
+      credit: 100000,
+      solde: 1100000,
+    },
+    {
+      date: '28/02/2025',
+      operateur: 'MAÏGA NAFISSA',
+      heure: '16:24:56',
+      terminal: '10.0.1.6@b(5)',
+      pieceNo: '211',
+      journal: 'CREDIT',
+      nomTiers: '',
+      piece: 'CREDIT ORDINAIRE',
+      npTiers: '',
+      cTiers: '',
+      libelle: 'CREDIT ORDINAIRE retrait par chèque',
+      reference: 'DEBLC20250228000211',
+      debit: 100000,
+      credit: 0,
+      solde: 1000000,
+    },
+    {
+      date: '28/02/2025',
+      operateur: 'OPERATEUR GERANT TEST 2',
+      heure: '16:42:57',
+      
+      journal: 'OPERATIONS DIVERS',
+      nomTiers: '',
+      piece: '',
+      npTiers: '',
+      cTiers: '',
+      libelle: 'VIREMENT COMPTE COMPTE | Mobile : DE 1000CELI00000039001 VERS 1000CCH00000000001',
+      reference: 'VIRCC20250228000219',
+      debit: 1000,
+      credit: 0,
+      solde: 989000,
+    },
+    {
+      date: '28/02/2025',
+      operateur: 'OPERATEUR GERANT TEST 2',
+      heure: '16:44:25',
+      
+      pieceNo: '220',
+      journal: 'OPERATIONS DIVERS',
+      nomTiers: '',
+      piece: '',
+      npTiers: '',
+      cTiers: '',
+      libelle: 'VIREMENT COMPTE COMPTE | Mobile : DE 1000CELI00000039001 VERS 1000CCH00000000001',
+      reference: 'VIRCC20250228000220',
+      debit: 1000,
+      credit: 0,
+      solde: 988000,
+    },
+    {
+      date: '28/02/2025',
+      operateur: 'OPERATEUR GERANT TEST 2',
+      heure: '16:44:33',
+      
+      pieceNo: '221',
+      journal: 'OPERATIONS DIVERS',
+      nomTiers: '',
+      piece: '',
+      npTiers: '',
+      cTiers: '',
+      libelle: 'VIREMENT COMPTE COMPTE | Mobile : DE 1000CELI00000039001 VERS 1000CCH00000000001',
+      reference: 'VIRCC20250228000221',
+      debit: 1000,
+      credit: 0,
+      solde: 987000,
+    },
+  ];
+}

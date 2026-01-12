@@ -1,0 +1,174 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 10px; /* Small font for dense data */
+  min-width: 1400px; /* Very wide table */
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: flex-end; /* Date is on the right */
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .info-grid {
+    /* Remove borders as per image request (assuming image is correct reference) 
+       Wait, the user said "regarde dans l'image il n'y a pas de bordure dans les tableaux".
+       Actually, the image DOES have borders in the main table.
+       But the info grid at the top ("Etat : C", "Etablissement :", etc.) DOES have a border around it in the image.
+       Wait, let me look closely at the image again.
+       The image shows a large rectangle border around the "Etat : C ... Date d'arrêté ... P: A" section.
+       Inside that rectangle, there are NO grid lines separating the rows/cells.
+       It's just text aligned.
+       
+       My current code has:
+       .info-grid { border: 1px solid black; ... } -> Correct outer border
+       .info-row { ... } -> No border
+       .info-cell { ... } -> No border
+       
+       So the info grid is correct.
+       
+       Maybe the user means the MAIN TABLE?
+       "regarde dans l'image il n'y a pas de bordure dans les tableaux"
+       
+       Looking at the main table in the image:
+       There ARE borders.
+       There are vertical lines separating columns.
+       There is a horizontal line under the headers.
+       There is a horizontal line under "Code Poste / ACTIF / ...".
+       There are NO horizontal lines separating the data rows (A01, A10, A11...).
+       The rows are just text.
+       BUT there is a vertical line separating every column.
+       And there is an outer border around the whole table.
+       
+       So:
+       - Outer border: Yes
+       - Vertical column borders: Yes
+       - Horizontal row borders: NO (except for headers)
+    */
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 5px;
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      
+      .info-cell {
+        min-width: 100px;
+        
+        &.right-align {
+            text-align: right;
+            margin-left: auto;
+        }
+        
+        .label {
+          font-weight: bold;
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 9px;
+
+    th {
+      border: 1px solid black;
+      padding: 3px 4px;
+      vertical-align: middle;
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+    }
+
+    td {
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+      border-top: none; /* Remove horizontal borders for rows */
+      border-bottom: none;
+      padding: 3px 4px;
+      vertical-align: top;
+    }
+    
+    /* Ensure the last row has a bottom border if needed, or the table itself */
+    border-bottom: 1px solid black;
+    
+    .year-header {
+        border-bottom: 1px solid black;
+    }
+    
+    .empty-header {
+        border: none;
+        border-right: 1px solid black; /* Keep right border for structure if needed, or rely on th borders */
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+    
+    .bold {
+        font-weight: bold;
+    }
+  }
+
+  .main-table {
+    /* Define columns - split page in half essentially */
+    /* ACTIF SIDE (50%) */
+    th:nth-child(1), td:nth-child(1) { width: 3%; } /* Code Poste */
+    th:nth-child(2), td:nth-child(2) { width: 22%; } /* ACTIF */
+    th:nth-child(3), td:nth-child(3) { width: 7%; } /* BRUT */
+    th:nth-child(4), td:nth-child(4) { width: 7%; } /* AMORT/PROV */
+    th:nth-child(5), td:nth-child(5) { width: 7%; } /* NET N */
+    th:nth-child(6), td:nth-child(6) { width: 7%; } /* NET N-1 */
+    
+    /* PASSIF SIDE (50%) */
+    th:nth-child(7), td:nth-child(7) { width: 3%; } /* Code Poste */
+    th:nth-child(8), td:nth-child(8) { width: 22%; } /* PASSIF */
+    th:nth-child(9), td:nth-child(9) { width: 11%; } /* NET N */
+    th:nth-child(10), td:nth-child(10) { width: 11%; } /* NET N-1 */
+  }
+  
+  .page-footer {
+      text-align: right;
+      font-size: 10px;
+      margin-top: 5px;
+  }
+}

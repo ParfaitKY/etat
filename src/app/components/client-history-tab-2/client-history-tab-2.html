@@ -1,0 +1,121 @@
+<div class="rights-title">{{ title }}</div>
+
+<section class="rights-section">
+  <h3>Droit sur les agences</h3>
+  <table class="rights-table">
+    <thead>
+      <tr>
+        <th style=" text-align: center;">Droit</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let a of agences" >
+        <td style="text-align: center;">{{ a }}</td>
+        <td class="num"></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="total-label" style="text-align: right;">Total droit</td>
+        <td class="num">{{ agences.length }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section class="rights-section">
+  <h3>Droit sur point de service</h3>
+  <table class="rights-table">
+    <thead>
+      <tr>
+        <th style=" text-align: center;">Droit</th>
+        <th ></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let ps of pointsService">
+        <td style="text-align: center;">{{ ps }}</td>
+        <td class="num"></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="total-label"  style="text-align: right;">Total droit</td>
+        <td class="num">{{ pointsService.length }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section class="rights-section">
+  <h3>Droit sur les menus principaux</h3>
+  <table class="rights-table">
+    <thead>
+      <tr>
+        <th style=" text-align: center;">Droit</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let mp of menusPrincipaux">
+        <td>{{ mp }}</td>
+        <td class="num"></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="total-label"  style="text-align: right;">Total droit</td>
+        <td class="num">{{ menusPrincipaux.length }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section class="rights-section">
+  <h3>Droit sur les menus</h3>
+  <table class="rights-table">
+    <thead>
+      <tr>
+        <th style=" text-align: center;">Droit</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let m of menus">
+        <td>{{ m }}</td>
+        <td class="num"></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="total-label"  style="text-align: right;">Total droit</td>
+        <td class="num">{{ menus.length }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</section>
+
+<section class="rights-section">
+  <h3>Droit sur les menus déroulant</h3>
+  <table class="rights-table">
+    <thead>
+      <tr>
+        <th style=" text-align: center;">Droit</th>
+        <th></th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let md of menusDeroulant">
+        <td>{{ md }}</td>
+        <td class="num"></td>
+      </tr>
+    </tbody>
+    <tfoot>
+      <tr>
+        <td class="total-label"  style="text-align: right;">Total droit</td>
+        <td class="num">{{ menusDeroulant.length }}</td>
+      </tr>
+    </tfoot>
+  </table>
+</section>

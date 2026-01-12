@@ -1,0 +1,148 @@
+.header {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 6px 10px 12px;
+  font-weight: 600;
+}
+
+.title {
+  text-transform: uppercase;
+  margin-top: 20px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  margin: 10px 0;
+}
+
+.table th,
+.table td {
+  border: 1px solid #cfcfcf;
+  padding: 6px 8px;
+}
+.table td {
+  text-align: center;
+}
+
+.table thead th {
+  background: #f7f7f7;
+  text-align: center;
+}
+
+.table .num {
+  text-align: center;
+  white-space: nowrap;
+}
+
+.table .group {
+  text-align: center;
+}
+
+.detail {
+  margin-top: 18px;
+}
+
+.table + .table {
+  margin-top: 12px;
+}
+.table2 tbody td {
+  padding: 12px 14px;
+  line-height: 1.6;
+}
+.table2 td {
+  text-align: center;
+}
+.table2 tfoot tr td:nth-child(2) {
+  border-right: none;
+}
+.table2 tfoot tr td:nth-child(3) {
+  border-left: none;
+}
+/* Supprimer la bordure entre "Code adhérant" et "Client" dans le total du 1er tableau */
+.table tfoot tr.class-row td:nth-child(2) {
+  border-right: none !important;
+}
+.table tfoot tr.class-row td:nth-child(3) {
+  border-left: none !important;
+}
+
+.table4 {
+  margin-top: 12px;
+  width: 100%;
+  table-layout: fixed;
+}
+.table4 td {
+  text-align: center;
+}
+.table4 tbody tr:first-child td:nth-child(n+6) {
+  border: none !important;
+  
+}
+.table4 tbody tr:nth-child(2) td:nth-child(n+8) {
+  border: none !important;
+  border-color: white !important;
+}
+.table4 tbody tr:nth-child(2) td:nth-child(7) {
+  border: none !important;
+  border-color: white !important;
+}
+
+
+.table4 tbody tr.ajour td:nth-child(7),
+.table4 tbody tr.ajour td:nth-child(n+8) {
+  border: none !important;
+  border-color: white !important;
+.table4 tbody tr.ajour td:nth-child(7) {
+  border-right: none !important;
+  border-top: none !important;
+  border-bottom: none !important;
+  border-color: white !important;
+}
+.table4 tbody tr.ajour td:nth-child(n+8) {
+  border-style: hidden !important;
+  border-width: 0 !important;
+  border-color: white !important;
+}
+  border: none !important;
+  border-color: white !important;
+}
+.table4 tbody tr.ajour td:nth-child(8),
+.table4 tbody tr.ajour td:nth-child(9),
+.table4 tbody tr.ajour td:nth-child(10) {
+  border: none !important;
+  border-color: white !important;
+}
+
+
+.label-col {
+  text-align: center;
+}
+table:last-of-type {
+  width: 100%;
+  table-layout: auto;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+table:last-of-type th,
+table:last-of-type td {
+  border: 1px solid #cfcfcf;
+  padding: 6px 8px;
+}
+table:last-of-type thead th {
+  background: #f7f7f7;
+  text-align: center;
+}
+table:last-of-type tbody td:not(.label-col) {
+  text-align: center;
+}
+table:last-of-type .label-col {
+  white-space: normal;
+}
+table:last-of-type td.num,
+table:last-of-type th.num {
+  white-space: nowrap;
+}

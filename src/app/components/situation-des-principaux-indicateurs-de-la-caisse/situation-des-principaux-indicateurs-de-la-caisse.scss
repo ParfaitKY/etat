@@ -1,0 +1,82 @@
+.container {
+    width: 100%;
+    min-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.header-section {
+    margin-bottom: 20px;
+
+    .edition-date {
+        text-align: right;
+        margin-bottom: 10px;
+        color: #666;
+    }
+
+    .main-title-box {
+        border: 2px solid #ccc; // Light gray border like shadow
+        box-shadow: 5px 5px 0px #ccc;
+        border: 1px solid black;
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 40px;
+        
+        h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    }
+
+    .agency-info {
+        font-size: 14px;
+        font-weight: bold;
+        
+        .label {
+            margin-right: 20px;
+        }
+    }
+}
+
+.table-container {
+    border: 2px solid black; // Thick outer border
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+
+        th, td {
+            border: 1px solid black;
+            padding: 5px;
+            vertical-align: middle;
+        }
+
+        th {
+            text-align: center;
+            font-weight: bold;
+            background-color: #fff;
+            text-transform: uppercase;
+        }
+
+        // Column Widths
+        .col-rubrique { width: 40%; }
+        .col-periode { width: 20%; }
+        .col-evolution { width: 20%; }
+
+        // Cell Styles
+        td {
+            text-align: left;
+            text-transform: uppercase;
+        }
+        
+        .amount {
+            text-align: right;
+        }
+    }
+}

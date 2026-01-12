@@ -1,0 +1,114 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 14px;
+  min-width: 800px;
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .print-info {
+    text-align: right;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .agency-info {
+    margin: 20px 0;
+    font-size: 16px;
+    font-weight: bold;
+    
+    .label {
+      margin-right: 10px;
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 30px;
+    font-size: 13px;
+
+    th, td {
+      border: 1px solid black;
+      padding: 4px 6px;
+    }
+
+    th {
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+    }
+
+    th:nth-child(4), td:nth-child(4) {
+      white-space: nowrap;
+      width: 1%;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+      text-align: center;
+    }
+  }
+
+  .main-table {
+    .total-row {
+      font-weight: bold;
+      
+      .label-total {
+        text-align: center;
+      }
+    }
+  }
+
+  .summary-table {
+    th {
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+
+    .empty-header {
+      border: none;
+    }
+
+    .agency-name, .label {
+      font-weight: bold;
+      text-align: left;
+    }
+  }
+}

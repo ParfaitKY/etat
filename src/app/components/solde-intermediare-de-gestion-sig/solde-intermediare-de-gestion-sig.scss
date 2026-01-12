@@ -1,0 +1,152 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 10px; /* Small font for dense data */
+  min-width: 1200px; /* Wide format for 2-column layout */
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .info-grid {
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 10px;
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      
+      .info-cell {
+        min-width: 100px;
+        
+        &.right-align {
+            text-align: right;
+            margin-left: auto;
+        }
+        
+        .label {
+          font-weight: bold;
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+
+  .section-title {
+      font-weight: bold;
+      text-align: center;
+      margin-bottom: 2px;
+      border: 1px solid black;
+      border-bottom: none; /* Merged with table */
+      padding: 2px;
+      background-color: #f9f9f9; /* Slight bg to distinguish headers? No, keep white as per print */
+      background-color: white;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 9px;
+
+    /* Headers have full borders */
+    th {
+      border: 1px solid black;
+      padding: 3px 4px;
+      font-weight: bold;
+      text-align: center;
+    }
+    
+    /* Hide headers for tables where they are just structure placeholders */
+    /* Actually the image shows "MONTANT" headers for each sub-table */
+
+    /* Cells have only vertical borders */
+    td {
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+      border-top: none;
+      border-bottom: none;
+      padding: 3px 4px;
+      vertical-align: top;
+      height: 20px;
+    }
+    
+    /* Close the table at the bottom */
+    border-bottom: 1px solid black;
+    
+    .code-col {
+        text-align: center;
+        width: 3%;
+    }
+    
+    .amount-col {
+        text-align: right;
+        width: 10%;
+    }
+  }
+
+  .main-table {
+    /* Define columns */
+    /* Left side */
+    th:nth-child(1), td:nth-child(1) { width: 3%; } /* Code */
+    th:nth-child(2), td:nth-child(2) { width: 37%; } /* Libellé Left */
+    th:nth-child(3), td:nth-child(3) { width: 10%; } /* Montant Left */
+    
+    /* Right side */
+    th:nth-child(4), td:nth-child(4) { width: 3%; } /* Code */
+    th:nth-child(5), td:nth-child(5) { width: 37%; } /* Libellé Right */
+    th:nth-child(6), td:nth-child(6) { width: 10%; } /* Montant Right */
+  }
+  
+  .page-footer {
+      text-align: right;
+      font-size: 10px;
+  }
+  
+  .footer-signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 0 50px;
+      
+      .signature {
+          text-decoration: underline;
+      }
+  }
+}

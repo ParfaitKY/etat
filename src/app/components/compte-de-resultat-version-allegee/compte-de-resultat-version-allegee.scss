@@ -1,0 +1,108 @@
+.container {
+    width: 100%;
+    min-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.header-section {
+    margin-bottom: 20px;
+    .edition-date {
+        text-align: right;
+        margin-bottom: 10px;
+        color: #666;
+    }
+}
+
+.main-title-box {
+    border: 2px solid #ccc; // Light gray border like shadow
+    box-shadow: 5px 5px 0px #ccc;
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 20px;
+    
+    h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+}
+
+.info-block {
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 5px;
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        
+        &.last-row { margin-bottom: 0; }
+
+        .col {
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .center-text { text-align: center; }
+        .right-text { text-align: right; }
+    }
+}
+
+.table-container {
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 1px solid black;
+
+        th, td {
+            border: 1px solid black;
+            padding: 3px; // Smaller padding to fit many rows
+            vertical-align: middle;
+            font-size: 10px; // Slightly smaller font
+        }
+
+        th {
+            text-align: center;
+            font-weight: bold;
+            background-color: #fff;
+            text-transform: uppercase;
+        }
+
+        // Column Widths
+        .col-code { width: 10%; }
+        .col-charges { width: 75%; }
+        .col-net { width: 15%; }
+
+        // Cell Styles
+        .center-text { text-align: center; }
+        .amount { text-align: right; }
+        .bold { font-weight: bold; }
+        .italic { font-style: italic; }
+        
+        // Spacer row
+        .spacer {
+            height: 10px; // Visual gap
+            border-left: 2px solid black;
+            border-right: 2px solid black;
+            border-top: none;
+            border-bottom: none;
+        }
+        
+        // To remove borders for spacer rows if desired, but typically in these reports lines are continuous or empty cells.
+        // Let's keep borders but empty content.
+    }
+}
+
+.footer-page {
+    text-align: right;
+    margin-top: 10px;
+    font-size: 10px;
+}

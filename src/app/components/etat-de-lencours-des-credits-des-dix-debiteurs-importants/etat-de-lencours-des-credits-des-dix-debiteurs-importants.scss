@@ -1,0 +1,163 @@
+.container {
+    width: 100%;
+    min-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.header-section {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    
+    .company-info {
+        text-align: left;
+        color: #666;
+        div { margin-bottom: 2px; }
+    }
+
+    .edition-date {
+        text-align: right;
+        color: #666;
+    }
+}
+
+.main-title-box {
+    border: 2px solid #ccc; // Light gray border like shadow
+    box-shadow: 5px 5px 0px #ccc;
+    border: 1px solid black;
+    padding: 10px;
+    text-align: center;
+    margin-bottom: 30px;
+    
+    h1 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+}
+
+.info-block {
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 5px; // Very small gap before table
+
+    .info-row {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 10px;
+        
+        &.last-row { margin-bottom: 0; }
+
+        .col {
+            flex: 1;
+            font-weight: bold;
+        }
+
+        .center-text { text-align: center; }
+        .right-text { text-align: right; }
+    }
+}
+
+.table-container {
+    // border-top: none; // Connect visually to info block if needed, but image shows gap? No, looks like connected or close.
+    // Actually image shows info block is a separate rectangle.
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        border: 2px solid black; // Thick outer border
+
+        th, td {
+            border: 1px solid black;
+            padding: 4px;
+            vertical-align: middle;
+            font-size: 11px;
+        }
+
+        th {
+            text-align: center;
+            font-weight: bold;
+            background-color: #fff;
+            // text-transform: uppercase; // Not all are uppercase in image "Durée initiale..."
+            white-space: pre-wrap; // Allow wrapping
+        }
+
+        // Column Widths
+        .col-ordre { width: 5%; }
+        .col-nom { width: 30%; }
+        .col-ident { width: 10%; }
+        .col-duree { width: 15%; }
+        .col-montant { width: 25%; }
+
+        // Cell Styles
+        .center-text { text-align: center; }
+        .amount { text-align: right; }
+        
+        .total-row {
+            font-weight: bold;
+            .total-label {
+                text-align: center; 
+            }
+        }
+    }
+}
+
+.bottom-table-container {
+    margin-top: 10px;
+    display: flex;
+    justify-content: flex-end; // Push to right? No, it's full width but first col is empty.
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        // No outer border for the whole table because of empty cells?
+        // Let's handle borders on cells.
+
+        th, td {
+            border: 1px solid black;
+            padding: 4px;
+            vertical-align: middle;
+        }
+
+        // Specifics for bottom table
+        .no-border {
+            border: none;
+            width: 65%; // Large empty space
+        }
+        
+        .col-effectif { width: 15%; }
+        .col-total { width: 20%; }
+        
+        .col-label {
+             // For "TEST LAPEYRIE" and "Total"
+             &.left-text {
+                 text-align: left;
+                 font-weight: bold;
+                 border: 1px solid black; // They do have borders
+             }
+        }
+
+        th { text-align: center; font-weight: bold; }
+        .amount { text-align: right; }
+        
+        .bold-row { font-weight: bold; }
+    }
+}
+
+.signatures {
+    margin-top: 40px;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 50px;
+    
+    .sig-box {
+        font-weight: bold;
+        text-decoration: underline;
+    }
+}

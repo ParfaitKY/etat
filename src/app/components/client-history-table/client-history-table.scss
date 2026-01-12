@@ -1,0 +1,44 @@
+.client-header {
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.client-header .value {
+  font-weight: 600;
+}
+
+.client-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.client-table th,
+.client-table td {
+  border: 1px solid #cfcfcf;
+  padding: 8px 10px;
+  vertical-align: top;
+
+}
+
+.client-table thead th {
+  background: #f7f7f7;
+  font-weight: 600;
+}
+
+.operator-line + .operator-line {
+  margin-top: 4px;
+}
+
+.text-right {
+  text-align: right;
+}
+
+.total-label {
+  font-weight: 700;
+}
+
+.total-value {
+  font-weight: 700;
+}
+

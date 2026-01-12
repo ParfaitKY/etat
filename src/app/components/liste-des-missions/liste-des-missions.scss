@@ -1,0 +1,147 @@
+.container {
+    font-family: "Courier New", Courier, monospace; 
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: white;
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 5px;
+
+        .company-info {
+            p {
+                margin: 0;
+                line-height: 1.4;
+                font-size: 12px;
+                color: #666;
+            }
+        }
+
+        .date-info {
+            p {
+                margin: 0;
+                font-size: 12px;
+                color: #666;
+            }
+        }
+    }
+
+    .title-box {
+        border: 1px solid #000;
+        padding: 10px;
+        margin-bottom: 30px;
+        text-align: center;
+        box-shadow: 5px 5px 0px 0px #ccc;
+        
+        h1 {
+            font-size: 14px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+        }
+    }
+
+    .agence-info {
+        margin-bottom: 20px;
+        font-weight: bold;
+        
+        .label {
+            margin-right: 10px;
+        }
+    }
+
+    .mission-type {
+        margin-bottom: 20px;
+        p {
+            margin: 0;
+        }
+    }
+
+    .table-container {
+        margin-bottom: 30px;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 11px; /* Smaller font to fit many columns */
+
+            th, td {
+                border: 1px solid #ccc;
+                border: 1px solid #999;
+                padding: 4px;
+                text-align: left;
+                vertical-align: middle;
+            }
+
+            th {
+                text-align: center;
+                font-weight: normal; /* Headers look normal weight in image */
+                background-color: white;
+                color: #666;
+                white-space: normal; /* Allow wrapping if needed */
+            }
+
+            .center-text {
+                text-align: center;
+            }
+
+            /* Column Widths (approximate to fit 11 columns) */
+            .col-mission { width: 5%; }
+            .col-agence { width: 10%; }
+            .col-moyen { width: 8%; }
+            .col-hebergement { width: 8%; }
+            .col-repas { width: 5%; }
+            .col-imputation { width: 8%; }
+            .col-autres { width: 15%; }
+            .col-date-depart { width: 8%; }
+            .col-date-retour { width: 8%; }
+            .col-date-retour-effectif { width: 8%; }
+            .col-objet { width: 17%; }
+        }
+    }
+
+    .footer-info {
+        .participants-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: bold;
+            
+            .label {
+                white-space: nowrap;
+            }
+            
+            .dots {
+                flex-grow: 1;
+                text-align: center;
+                overflow: hidden;
+                white-space: nowrap;
+                margin: 0 10px;
+                color: black;
+                border-bottom: 1px dashed #000;
+                height: 10px; 
+                border-bottom-style: dashed;
+                color: transparent;
+            }
+            /* Override dots for literal text approach if preferred, but border is cleaner. 
+               The image shows literal dots. Let's stick to literal text if it works well, or border.
+               Previous component used literal text. Let's keep consistent.
+            */
+            .dots {
+                color: black;
+                border: none;
+                height: auto;
+            }
+
+            .count {
+                white-space: nowrap;
+            }
+        }
+    }
+}

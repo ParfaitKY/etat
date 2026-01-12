@@ -1,0 +1,271 @@
+.container {
+    width: 100%;
+    min-width: 1200px; // Ensure it fits the content
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 12px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.header-section {
+    margin-bottom: 10px;
+
+    .edition-date {
+        text-align: right;
+        margin-bottom: 5px;
+        font-size: 11px;
+        color: #666;
+    }
+
+    .main-title-box {
+        border: 2px solid black; // Looks like a thicker or double border in some reports, sticking to solid for now
+        padding: 8px;
+        text-align: center;
+        margin-bottom: 10px;
+        
+        h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    }
+
+    .info-box {
+        border: 1px solid black;
+        padding: 10px 20px;
+        margin-bottom: 5px;
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            .col-left {
+                flex: 1;
+                text-align: left;
+            }
+
+            .col-center {
+                flex: 1;
+                text-align: center;
+            }
+
+            .col-right {
+                flex: 1;
+                text-align: right;
+            }
+        }
+        .mt-2 {
+            margin-top: 15px;
+        }
+    }
+
+    .sub-title-box {
+        border: 1px solid black;
+        padding: 5px;
+        text-align: center;
+        font-weight: bold;
+        text-transform: uppercase;
+    }
+}
+
+.content-wrapper {
+    display: flex;
+    gap: 10px;
+    align-items: stretch;
+
+    .section-a, .section-b {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .section-ratio {
+        width: 180px;
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+.column-header {
+    border: 1px solid black;
+    text-align: center;
+    font-weight: bold;
+    padding: 3px;
+    background-color: white; // Ensure it covers
+    margin-bottom: 5px; // Space between "A" and "RISQUES..."
+}
+
+// For A and B sections specifically
+.section-a, .section-b {
+    .column-header {
+        margin-bottom: 0; // Attached to the subheader? In image, "A" is separate box? No, looks like a separate box above.
+        // Actually, in the image:
+        // [ A ]
+        // [ RISQUES... ]
+        // [ Table ]
+        // [ MONTANT ]
+        // The boxes seem separated by whitespace.
+        margin-bottom: 5px;
+    }
+
+    .block-subheader { // I used column-subheader in HTML
+        // wait, I used column-subheader in HTML
+    }
+    
+    .column-subheader {
+        border: 1px solid black;
+        text-align: center;
+        font-weight: bold;
+        padding: 5px;
+        margin-bottom: 0; // Attached to table?
+        border-bottom: none; // Merge with table top
+    }
+
+    .table-container {
+        flex-grow: 1;
+        border: 1px solid black;
+        border-top: 1px solid black; // Ensure top border exists
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+
+            tr {
+                td {
+                    padding: 2px 5px;
+                    vertical-align: top;
+                    border-right: 1px solid black;
+
+                    &:last-child {
+                        border-right: none;
+                    }
+                }
+            }
+
+            .code {
+                width: 50px;
+                text-align: center;
+            }
+
+            .label {
+                text-align: left;
+            }
+
+            .amount {
+                width: 100px;
+                text-align: right;
+            }
+        }
+    }
+
+    .total-row {
+        border: 1px solid black;
+        margin-top: 5px;
+        display: flex;
+        
+        .total-label {
+            flex-grow: 1;
+            padding: 5px;
+            font-weight: bold;
+            border-right: 1px solid black;
+            text-align: left; // Or center? Image says "MONTANT" aligned leftish?
+            padding-left: 10px;
+        }
+        
+        .total-amount {
+            width: 100px; // Match amount column roughly, but needs to be flex
+            // Actually, to match the table columns perfectly, it's better to be a tfoot or separate table.
+            // But here I used flex. Let's adjust.
+            // In the HTML I made it a div. 
+            // The image shows the total row aligning with the columns?
+            // "MONTANT" spans Code and Libellé. "194..." aligns with Amount.
+            // So width should match.
+            min-width: 100px; // Match last column
+            padding: 5px;
+            text-align: right;
+            font-weight: bold;
+        }
+    }
+}
+
+// Fix total row alignment to match table
+// Since table column widths are dynamic (flex mostly), aligning the total row div is hard.
+// Better to put total row inside the table tfoot or make the table height 100%.
+// In HTML I put it outside. Let me check HTML again.
+// I used `total-row` div. 
+// I should probably rely on fixed widths or percentages for alignment.
+// Let's set percentages for table columns.
+// Code: 10%, Label: 65%, Amount: 25%.
+
+.section-a table, .section-b table {
+    .code { width: 10%; }
+    .label { width: 65%; }
+    .amount { width: 25%; }
+}
+
+.section-a .total-row, .section-b .total-row {
+    .total-label { width: 75%; } // 10 + 65
+    .total-amount { width: 25%; border-left: 1px solid black; border-right: none; }
+    // Wait, .total-label has border-right.
+    // Let's reset.
+    .total-label {
+        width: 75%;
+        border-right: 1px solid black;
+    }
+    .total-amount {
+        width: 25%;
+        text-align: right;
+    }
+}
+
+
+// Ratio Section
+.section-ratio {
+    display: flex;
+    flex-direction: column;
+
+    .column-header {
+        margin-bottom: 5px;
+    }
+    
+    .ratio-top-box {
+        border: 1px solid black;
+        flex-grow: 1; // Take up remaining space until the bottom box? 
+        // Actually, the top box should align with the main tables (minus the total row).
+        // And the bottom box should align with the total row.
+        // Since main tables have flex-grow: 1, this should too.
+        margin-bottom: 5px; // Gap to match the total row gap
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ratio-formula {
+        border-bottom: 1px solid black;
+        text-align: center;
+        padding: 5px;
+        font-weight: bold;
+    }
+
+    .ratio-norm {
+        text-align: center;
+        padding: 5px;
+        font-size: 11px;
+    }
+
+    .ratio-bottom-box {
+        border: 1px solid black;
+        // Height should match total row height?
+        // Total row has padding 5px top/bottom.
+        padding: 5px;
+        text-align: right;
+        font-weight: bold;
+    }
+}

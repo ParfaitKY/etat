@@ -1,0 +1,67 @@
+
+<div class="row">
+  <div class="panel">
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Billet</th>
+          <th class="num">Nbre</th>
+          <th class="num">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let b of billets">
+          <td>{{ b.label }}</td>
+          <td class="num">{{ b.nbre }}</td>
+          <td class="num">{{ b.total }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="panel info">
+    <br>
+    <div style="margin-left: 18px;">Numero opération: {{ info.numeroOperation }}</div>
+    <div>Numero compte: {{ info.numeroCompte }}</div>
+    <div>Titulaire compte: {{ info.titulaire }}</div>
+    <div>Date operation: {{ info.dateOperation }}</div>
+    <div>Nom remettant: {{ info.nomRemettant }}</div>
+    <div>Pièce: {{ info.piece }}</div>
+    <div>Guichet: {{ info.guichet }}</div>
+    <div>Ref pièce: {{ info.refPiece }}</div>
+    <div>Téléphone: {{ info.telephone }}</div>
+  </div>
+</div>
+
+<table class="table detail">
+  <thead>
+    <tr>
+      <th>Libellé opération</th>
+      <th class="num">Montant</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let op of operations">
+      <td>{{ op.libelle }}</td>
+      <td class="num">{{ op.montant }}</td>
+    </tr>
+  </tbody>
+  <tfoot >
+    <tr>
+      <td>Total</td>
+      <td class="num">{{ totalOperations }}</td>
+    </tr>
+   <tr>
+     <td colspan="2" style="text-align: center; width: 100%;"> {{ montantEnLettres }}</td>
+   </tr>
+  </tfoot>
+</table>
+
+
+
+<div class="signatures">
+  <div class="signature-box">Signature client(e)</div>
+  <div class="signature-box">Signature caissier(e)</div>
+</div>
+
+

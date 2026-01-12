@@ -1,0 +1,154 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 10px; /* Small font for dense data */
+  min-width: 1000px; /* A4 Landscape width */
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .info-grid {
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 5px;
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      
+      .info-cell {
+        min-width: 100px;
+        
+        &.right-align {
+            text-align: right;
+            margin-left: auto;
+        }
+        
+        .label {
+          font-weight: bold;
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 40px; /* Extra space before signatures */
+    font-size: 10px;
+
+    /* Headers have full borders */
+    th {
+      border: 1px solid black;
+      padding: 3px 4px;
+      vertical-align: middle;
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+    }
+    
+    .libelle-header {
+        vertical-align: middle;
+    }
+    
+    .term-header {
+        vertical-align: top;
+        position: relative;
+        padding-bottom: 15px; /* Space for the number at bottom right */
+        
+        .sub-header {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            font-size: 9px;
+            font-weight: normal;
+        }
+    }
+
+    /* Cells have only vertical borders */
+    td {
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+      border-top: none;
+      border-bottom: none;
+      padding: 3px 4px;
+      vertical-align: top;
+      height: 40px; /* Taller rows as per image spacing */
+    }
+    
+    /* Close the table at the bottom */
+    border-bottom: 1px solid black;
+    
+    .total-row td {
+        border-top: 1px solid black; /* Total row has top border */
+        font-weight: bold;
+        height: 25px; /* Total row is standard height */
+        vertical-align: middle;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+    
+    .text-center {
+        text-align: center;
+    }
+  }
+
+  .main-table {
+    /* Define columns */
+    th:nth-child(1), td:nth-child(1) { width: 40%; } /* Libellé */
+    th:nth-child(2), td:nth-child(2) { width: 15%; } /* Cours terme */
+    th:nth-child(3), td:nth-child(3) { width: 15%; } /* Moyen terme */
+    th:nth-child(4), td:nth-child(4) { width: 15%; } /* Long terme */
+    th:nth-child(5), td:nth-child(5) { width: 15%; } /* Total */
+  }
+  
+  .footer-signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 0 50px;
+      
+      .signature {
+          text-decoration: underline;
+      }
+  }
+}

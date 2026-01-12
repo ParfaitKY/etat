@@ -1,0 +1,120 @@
+.container {
+    width: 100%;
+    min-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 11px;
+    box-sizing: border-box;
+    background-color: white;
+}
+
+.header-section {
+    margin-bottom: 20px;
+
+    .edition-date {
+        text-align: right;
+        margin-bottom: 10px;
+        color: #666;
+    }
+
+    .main-title-box {
+        border: 2px solid black; // Double line effect or shadow
+        box-shadow: 3px 3px 0px #ccc; // Mimic the shadow/double border
+        padding: 10px;
+        text-align: center;
+        margin-bottom: 15px;
+        
+        h1 {
+            margin: 0;
+            font-size: 16px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+    }
+
+    .info-box {
+        border: 2px solid black;
+        padding: 10px 20px;
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 5px;
+
+            &:last-child {
+                margin-bottom: 0;
+            }
+
+            .col-left { flex: 1; text-align: left; font-weight: bold; }
+            .col-center { flex: 1; text-align: left; font-weight: bold; padding-left: 20px;}
+            .col-right { flex: 1; text-align: left; font-weight: bold; }
+        }
+        .mt-2 {
+            margin-top: 15px;
+        }
+    }
+}
+
+.table-container {
+    border: 1px solid black;
+    
+    table {
+        width: 100%;
+        border-collapse: collapse;
+
+        // Header styles
+        thead {
+            tr {
+                border-bottom: 2px solid black; // Thicker line below header
+            }
+            th {
+                text-align: center;
+                font-weight: bold;
+                padding: 5px;
+                vertical-align: middle;
+                text-transform: uppercase;
+                border-right: 1px solid black; // Vertical separators
+
+                &:last-child {
+                    border-right: none;
+                }
+            }
+        }
+
+        // Body styles
+        tbody {
+            td {
+                padding: 2px 5px;
+                vertical-align: top;
+                border-right: 1px solid black; // Vertical separators
+
+                &:last-child {
+                    border-right: none;
+                }
+            }
+
+            // Specific columns
+            .col-code { width: 10%; text-align: center; font-weight: bold; }
+            .col-passif { width: 75%; text-align: left; }
+            .col-amount { width: 15%; text-align: right; }
+
+            // Helpers
+            .center { text-align: center; }
+            .amount { text-align: right; }
+            .bold-row { font-weight: bold; }
+            
+            // Spacer rows
+            .spacer {
+                height: 10px;
+                border-right: none;
+            }
+        }
+    }
+}
+
+.footer {
+    text-align: right;
+    margin-top: 10px;
+    font-size: 11px;
+}

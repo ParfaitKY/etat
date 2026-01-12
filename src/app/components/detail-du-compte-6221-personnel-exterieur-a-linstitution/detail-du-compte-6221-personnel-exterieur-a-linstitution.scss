@@ -1,0 +1,151 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 10px; /* Small font for dense data */
+  min-width: 1000px; /* A4 Landscape width */
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 10px;
+    font-size: 12px;
+    color: #000;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0;
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 14px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .info-grid {
+    border: 1px solid black;
+    padding: 10px;
+    margin-bottom: 5px;
+    
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 5px;
+      
+      .info-cell {
+        min-width: 100px;
+        
+        &.right-align {
+            text-align: right;
+            margin-left: auto;
+        }
+        
+        .label {
+          font-weight: bold;
+          margin-right: 5px;
+        }
+      }
+    }
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+    font-size: 9px;
+
+    /* Headers have full borders */
+    th {
+      border: 1px solid black;
+      padding: 3px 4px;
+      vertical-align: middle;
+      font-weight: bold;
+      text-align: center;
+      background-color: transparent;
+    }
+
+    /* Cells have only vertical borders */
+    td {
+      border-left: 1px solid black;
+      border-right: 1px solid black;
+      border-top: none;
+      border-bottom: 1px solid black; /* Ensure horizontal lines exist as per image */
+      padding: 3px 4px;
+      vertical-align: middle; /* Center vertically for cleaner look */
+      height: 25px;
+    }
+    
+    /* Close the table at the bottom */
+    border-bottom: 1px solid black;
+    
+    /* Rows that are totals or separators often have a top border in these designs if they break sections. 
+       In the image, there are horizontal lines separating:
+       - The header section
+       - The main data rows (it seems each row has a line in this specific table? Let's look closely)
+       
+       Actually, in THIS specific image (detail-du-compte-6221...), looking closely:
+       - There ARE horizontal lines between every row!
+       - Unlike the previous tables where rows were open.
+       - Let's verify. Yes, the lines are visible between "1.Cadres..." and "2.Techniciens...".
+       
+       So for this specific table, we SHOULD have full borders.
+    */
+    
+    /* Force full borders for all cells in this specific table to match the image exactly */
+    td, th {
+        border: 1px solid black;
+    }
+
+    .text-right {
+      text-align: right;
+    }
+  }
+
+  .main-table {
+    /* Define columns */
+    th:nth-child(1), td:nth-child(1) { width: 25%; } /* Libellés */
+    /* 7 Effectif columns + 1 Facturation column */
+    /* Remaining 75% */
+    /* Facturation column looks slightly wider */
+    /* Let's say Facturation is 12%, leaving 63% for 7 cols -> ~9% each */
+    
+    th:nth-child(n+2):nth-child(-n+8), 
+    td:nth-child(n+2):nth-child(-n+8) { 
+        width: 9%; 
+        text-align: center; /* Headers are centered, data right aligned usually but 0s look centered */
+    }
+    
+    th:last-child, td:last-child { width: 12%; }
+  }
+  
+  .footer-signatures {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 0 50px;
+      
+      .signature {
+          text-decoration: underline;
+      }
+  }
+}

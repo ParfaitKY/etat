@@ -1,0 +1,73 @@
+.report-container {
+  font-family: 'Courier New', Courier, monospace;
+  padding: 20px;
+  background-color: white;
+  color: black;
+  font-size: 14px;
+  min-width: 800px;
+
+  p {
+    margin: 2px 0;
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    align-items: flex-start;
+    font-size: 14px;
+    color: #000;
+  }
+
+  .print-info {
+    text-align: right;
+  }
+
+  .separator-line {
+    border-bottom: 2px solid #ccc;
+    margin: 10px 0 20px 0;
+  }
+
+  .report-title-box {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: center;
+    margin: 20px 0 40px 0; /* Extra margin bottom to separate from first section */
+    box-shadow: 4px 4px 0px #bbb;
+    background-color: white;
+    
+    h1 {
+      font-size: 16px;
+      margin: 0;
+      font-weight: bold;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+  }
+
+  .content-section {
+    margin-bottom: 40px;
+
+    &.large-spacing {
+      margin-top: 150px; /* To simulate the large gap seen in image before Délibération */
+    }
+
+    .section-header {
+      font-size: 16px;
+      margin-bottom: 2px;
+      /* Font might be slightly different or just larger? Courier New is fine. */
+    }
+
+    .section-line {
+      border-bottom: 1px solid black;
+      margin-bottom: 5px;
+    }
+
+    .section-body {
+      font-size: 14px;
+      p {
+        margin: 0;
+      }
+    }
+  }
+}

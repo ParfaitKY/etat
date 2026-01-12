@@ -1,0 +1,180 @@
+<div class="header">
+  <div>Agence: {{ agence }}</div>
+  <div class="title">{{ titre }}</div>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th rowspan="2">N° dossier</th>
+      <th rowspan="2">Code adhérant</th>
+      <th rowspan="2">Client</th>
+      <th rowspan="2">Type activité</th>
+      <th rowspan="2">Date effet</th>
+      <th rowspan="2" class="num">Montant crédit</th>
+      <th rowspan="2" class="num">Encours</th>
+      <th colspan="3" class="group">IMPAYES</th>
+      <th class="num" rowspan="2">1-30J</th>
+    </tr>
+    <tr>
+      <th class="num">Montant</th>
+      <th class="num">%</th>
+      <th class="num">Jrs</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let d of dossiers">
+      <td>{{ d.numero }}</td>
+      <td>{{ d.codeAdherent }}</td>
+      <td>{{ d.client }}</td>
+      <td>{{ d.typeActivite }}</td>
+      <td>{{ d.dateEffet }}</td>
+      <td class="num">{{ d.montantCredit }}</td>
+      <td class="num">{{ d.encours }}</td>
+      <td class="num">{{ d.impayesMontant }}</td>
+      <td class="num">{{ d.impayesPourcentage }}</td>
+      <td class="num">{{ d.jrs }}</td>
+      <td class="num">{{ d.j1_30 }}</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr class="class-row">
+      <td colspan="1">Total</td>
+      <td class="num">{{ total.montantCredit }}</td>
+      <td class="num">{{ total.encours }}</td>
+      <td class="num">{{ total.impayesMontant }}</td>
+      <td class="num">{{ total.impayesPourcentage }}</td>
+      <td class="num">{{ total.jrs }}</td>
+      <td class="num">{{ total.j1_30 }}</td>
+      <td class="num">{{ total.j31_60 }}</td>
+      <td class="num">{{ total.j61_90 }}</td>
+      <td class="num">{{ total.j91_180 }}</td>
+      <td class="num">{{ total.j181_360 }}</td>
+    </tr>
+  </tfoot>
+</table>
+
+
+<table class="table table2">
+  <thead>
+    <tr>
+      <th rowspan="2">N° dossier</th>
+      <th rowspan="2">Code adhérant</th>
+      <th rowspan="2">Client</th>
+      <th rowspan="2">Type activité</th>
+      <th rowspan="2">Date effet</th>
+      <th rowspan="2" class="num">Montant crédit</th>
+      <th rowspan="2" class="num">Encours</th>
+    </tr>
+    <tr>
+      <th class="num">1-30J</th>
+      <th class="num">31-60J</th>
+      <th class="num">61-90J</th>
+      <th class="num">91-180J</th>
+      <th class="num">181-360J</th>
+      <th class="num">360-720J</th>
+      <th class="num">Plus de 720J</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let d of dossiers">
+      <td>{{ d.numero }}</td>
+      <td>{{ d.codeAdherent }}</td>
+      <td>{{ d.client }}</td>
+      <td>{{ d.typeActivite }}</td>
+      <td>{{ d.dateEffet }}</td>
+      <td class="num" style="text-align: center;">{{ d.montantCredit }}</td>
+      <td class="num" style="text-align: center;">{{ d.encours }}</td>
+      <td class="num" style="text-align: center;">{{ d.j1_30 }}</td>
+      <td class="num" style="text-align: center;">{{ d.j31_60 }}</td>
+      <td class="num" style="text-align: center;">{{ d.j61_90 }}</td>
+      <td class="num" style="text-align: center;">{{ d.j91_180 }}</td>
+      <td class="num" style="text-align: center;">{{ d.j181_360 }}</td>
+      <td class="num" style="text-align: center;">{{ d.j360_720 }}</td>
+      <td class="num" style="text-align: center;">{{ d.j720_plus }}</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td>Total</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td class="num" style="text-align: center;">{{ total.montantCredit }}</td>
+      <td class="num" style="text-align: center;">{{ total.encours }}</td>
+      <td class="num" style="text-align: center;">{{ total.j1_30 }}</td>
+      <td class="num" style="text-align: center;">{{ total.j31_60 }}</td>
+      <td class="num" style="text-align: center;">{{ total.j61_90 }}</td>
+      <td class="num" style="text-align: center;">{{ total.j91_180 }}</td>
+      <td class="num" style="text-align: center;">{{ total.j181_360 }}</td>
+      <td class="num" style="text-align: center;">{{ total.j360_720 }}</td>
+      <td class="num" style="text-align: center;">{{ total.j720_plus }}</td>
+    </tr>
+  </tfoot>
+</table>
+
+
+<table class="table table4">
+  <colgroup>
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+    <col style="width:5.88%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th rowspan="2">N° DOSSIER</th>
+      <th rowspan="2">CODE ADHERANT</th>
+      <th rowspan="2">CLIENT</th>
+      <th rowspan="2">TYPE ACTIVITE</th>
+      <th rowspan="2">DATE EFFET</th>
+      <th rowspan="2">MONTANT CREDIT</th>
+      <th rowspan="2">ENCOURS</th>
+      <th colspan="3" class="header-impaye">IMPAYES</th>
+      <th rowspan="2">1-30J</th>
+      <th rowspan="2">31-60J</th>
+      <th rowspan="2">61-90J</th>
+      <th rowspan="2">91-180J</th>
+      <th rowspan="2">181-360J</th>
+      <th rowspan="2">360-720J</th>
+      <th rowspan="2">PLUS DE 720J</th>
+    </tr>
+    <tr>
+      <th >MONTANT</th>
+      <th>%</th>
+      <th>JRS</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let s of stats" [ngClass]="{ ajour: s.libelle === 'À jour' }" >
+      <td colspan="5" class="label-col" style="text-align: center;">{{ s.libelle }}</td>
+      <td class="num">{{ s.montantCredit }}</td>
+      <td class="num">{{ s.encours }}</td>
+      <td class="num">{{ s.impayesMontant }}</td>
+      <td class="num">{{ s.pourcentage }}</td>
+      <td class="num" >{{ s.jrs }}</td>
+      <td class="num">{{ s.j1_30 }}</td>
+      <td class="num">{{ s.j31_60 }}</td>
+      <td class="num">{{ s.j61_90 }}</td>
+      <td class="num">{{ s.j91_180 }}</td>
+      <td class="num">{{ s.j181_360 }}</td>
+      <td class="num">{{ s.j360_720 }}</td>
+      <td class="num">{{ s.j720_plus }}</td>
+      
+    </tr>
+  </tbody>
+</table>

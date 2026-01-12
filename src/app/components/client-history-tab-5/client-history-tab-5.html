@@ -1,0 +1,92 @@
+<div class="header">
+  <div class="left-nature">NATURE : {{ headerLeft.nature }}</div>
+  <div class="right">
+    <div class="box">
+      <div>Compte : {{ headerLeft.compte }}</div>
+      <hr>
+      <div>{{ headerLeft.periode }}</div>
+    </div>
+    <div class="box">
+      <div>{{ headerRight.client1 }}</div>
+      <div>{{ headerRight.client3 }}</div>
+      <div>{{ headerRight.client2 }}</div>
+      <br>
+      <div>{{ headerRight.adresse1 }}</div>
+      <div>{{ headerRight.adresse2 }}</div>
+    </div>
+  </div>
+</div>
+
+
+
+<div class="table-container">
+<table class="table">
+  <colgroup>
+    <col style="width:20%">
+    <col style="width:52%">
+    <col style="width:17%">
+    <col style="width:25%">
+    <col style="width:10%">
+    <col style="width:38%">
+    <col style="width:15%">
+    <col style="width:15%">
+    <col style="width:15%">
+    <col style="width:35%">
+    <col style="width:15%">
+    <col style="width:11%">
+    <col style="width:17%">
+    <col style="width:20%">
+    <col style="width:20%">
+  </colgroup>
+  <thead>
+    <tr>
+      <th>Date</th>
+      <th>Opérateur</th>
+      <th>Heure</th>
+      <th>Terminal</th>
+      <th>N° pièce</th>
+      <th>Journal</th>
+      <th>Nom tiers</th>
+      <th>Pièce</th>
+      <th>N° P. tiers</th>
+      <th>C. tiers</th>
+      <th>Libellé</th>
+      <th>Référence</th>
+      <th class="num">Débit</th>
+      <th class="num">Crédit</th>
+      <th class="num">Solde</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr class="ancien-solde" >
+    
+      <td colspan="7"></td>
+      <td class="label">{{ ancienSolde.label }}</td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td></td>
+      <td class="num">0</td>
+    </tr>
+    <tr *ngFor="let op of operations" style="text-align: center;">
+      <td>{{ op.date }}</td>
+      <td>{{ op.operateur }}</td>
+      <td>{{ op.heure }}</td>
+      <td>{{ op.terminal }}</td>
+      <td>{{ op.pieceNo }}</td>
+      <td>{{ op.journal }}</td>
+      <td>{{ op.nomTiers }}</td>
+      <td>{{ op.piece }}</td>
+      <td>{{ op.npTiers }}</td>
+      <td>{{ op.cTiers }}</td>
+      <td>{{ op.libelle }}</td>
+      <td>{{ op.reference }}</td>
+      <td class="num">{{ op.debit }}</td>
+      <td class="num">{{ op.credit }}</td>
+      <td class="num">{{ op.solde }}</td>
+    </tr>
+  </tbody>
+</table>
+</div>

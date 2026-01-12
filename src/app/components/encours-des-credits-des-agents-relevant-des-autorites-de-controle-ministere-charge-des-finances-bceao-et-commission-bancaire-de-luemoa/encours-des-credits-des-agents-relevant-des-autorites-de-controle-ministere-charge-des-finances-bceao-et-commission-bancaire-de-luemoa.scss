@@ -1,0 +1,133 @@
+.container {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 14px;
+    width: 100%;
+    padding: 20px;
+    box-sizing: border-box;
+    background-color: white;
+
+    .header {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 20px;
+
+        .company-info {
+            p {
+                margin: 0;
+                line-height: 1.4;
+            }
+        }
+
+        .date-info {
+            p {
+                margin: 0;
+            }
+        }
+    }
+
+    .title-box {
+        border: 1px solid #000;
+        padding: 10px;
+        margin-bottom: 20px;
+        text-align: center;
+        box-shadow: 5px 5px 0px 0px #ccc; 
+        /* The shadow in the image looks like a solid grey block offset */
+        
+        h1 {
+            font-size: 16px;
+            font-weight: bold;
+            margin: 0;
+            text-transform: uppercase;
+        }
+    }
+
+    .meta-info {
+        border: 1px solid #ccc; /* The image shows a box around the meta info or just spacing? 
+                                   Actually looking closely at the image, there is a thin border around the top section of the table or header?
+                                   Wait, looking at the image provided in prompt 1, the "Etat: C..." block seems to be inside a large container or just structured.
+                                   Let's assume standard spacing. But the image has a border around the table section which might include the header?
+                                   No, the table is separate. The meta info is just text above the table.
+                                   However, in previous similar designs, sometimes there is a border.
+                                   Let's look at the "DIMF 2012" part. It is aligned right.
+                                */
+        margin-bottom: 10px;
+
+        .row {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 5px;
+
+            &.date-row {
+                margin-bottom: 15px;
+            }
+
+            &.bottom-meta {
+                margin-bottom: 5px;
+            }
+
+            .col {
+                flex: 1;
+                
+                &.center-text {
+                    text-align: center;
+                }
+
+                &.right-text {
+                    text-align: right;
+                }
+            }
+        }
+
+        .label {
+            font-weight: bold;
+        }
+    }
+
+    .table-container {
+        margin-bottom: 30px;
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+
+            th, td {
+                border: 1px solid #ccc; /* Light grey border as per typical web, but image looks like standard thin borders */
+                border: 1px solid #999;
+                padding: 8px;
+                text-align: left;
+                vertical-align: top;
+            }
+
+            th {
+                text-align: center;
+                font-weight: bold;
+                background-color: white;
+                vertical-align: middle;
+            }
+
+            /* Specific column widths if needed, but auto is usually fine */
+            td {
+                height: 20px; /* Minimal height for empty rows */
+            }
+        }
+    }
+
+    .signatures {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 40px;
+        padding: 0 50px;
+
+        .sig-box {
+            text-align: center;
+            
+            .sig-line {
+                font-weight: bold;
+                text-decoration: underline;
+                text-transform: uppercase;
+            }
+        }
+    }
+}

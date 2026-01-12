@@ -1,0 +1,48 @@
+ .rights-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 10px 0 16px;
+}
+
+.rights-section {
+  margin-top: 18px;
+}
+
+
+.rights-section h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.rights-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.rights-table th,
+.rights-table td {
+  border: 1px solid #cfcfcf;
+  padding: 6px 8px;
+}
+
+.rights-table thead th {
+  background: #efefef;
+  text-align: left;
+}
+
+.rights-table .num {
+  width: 80px;
+  text-align: right;
+}
+
+.rights-table tfoot td {
+  font-weight: 700;
+}
+
+.rights-table .total-label {
+  background: #f7f7f7;
+}
+
